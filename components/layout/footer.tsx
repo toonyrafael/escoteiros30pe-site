@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaCalendarAlt, FaInstagram, FaList, FaWhatsapp } from "react-icons/fa";
+import { siteConfig, whatsappLink} from "@/config/site"
 
 export default function Footer() {
-  const instagramLink = "https://www.instagram.com/30gemape/";
-  const whatsappLink =
-    "https://wa.me/5581994535323?text=Olá,%20gostaria%20de%20saber%20informações%20do%2030º%20Grupo%20Escoteiro%20Mathias%20de%20Albuquerque!%20";
 
   return (
     <footer className="w-full border-t border-zinc-800 bg-zinc-950 text-white">
@@ -82,7 +80,7 @@ export default function Footer() {
             </li>
             <li className="text-xs">
               <a
-                href={whatsappLink}
+                href={whatsappLink("Olá, gostaria de agendar uma visita no 30º Grupo Escoteiro Mathias de Albuquerque!")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-main-2 transition"
@@ -93,7 +91,7 @@ export default function Footer() {
             </li>
             <li className="text-xs">
               <a
-                href={instagramLink}
+                href={siteConfig.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-main-2 transition"
