@@ -38,6 +38,8 @@ jobs:
           set -e
           cd "$APP_DIR"
           bun run build
+        env:
+          NEXT_PUBLIC_WHATSAPP: ${{ secrets.NEXT_PUBLIC_WHATSAPP }}
 
       - name: Reiniciar aplicação (PM2)
         run: |
