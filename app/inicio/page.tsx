@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaCampground,FaWhatsapp} from "react-icons/fa";
-import { RamoCard } from "@/components/ramoCard";
-import { siteConfig, whatsappLink, ramos, elementosMetodo} from "@/config/site";
+import { FaCampground, FaWhatsapp } from "react-icons/fa";
+import { BranchCard } from "@/components/branchCard";
+import { siteConfig, whatsappLink, ramos, elementosMetodo } from "@/config/site";
 
 export default function Home() {
   return (
@@ -51,7 +51,7 @@ export default function Home() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ramos.map((ramo) => (
-            <RamoCard key={ramo.ramo} data={ramo} />
+            <BranchCard key={ramo.ramo} data={ramo} />
           ))}
         </div>
       </section>
