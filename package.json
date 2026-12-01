@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3001",
     "lint": "eslint"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.10.10",
     "class-variance-authority": "^0.7.1",
     "next": "^16.4.6",
     "react": "19.3.0",
