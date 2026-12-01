@@ -1,18 +1,28 @@
 import type { BranchCardData } from "@/components/branchCard";
 import type { BranchTagData } from "@/components/branchTag";
 import type { GroupSectionData } from "@/components/groupSections";
+import type { BranchVariant } from "@/components/branchColor";
+import type { Profile } from "@/components/visitContext";
 
 export const siteConfig = {
   nome: "30º Grupo Escoteiro Mathias de Albuquerque",
   fundadoEm: 2005,
   local: "Recife - PE",
   horarioAtividades: "Todo sábado, das 9h às 12h, em Recife.",
+  horarioReuniao: "das 9h às 12h",
   instagram: "https://www.instagram.com/30gemape/",
   whatsapp: {
     numero: process.env.NEXT_PUBLIC_WHATSAPP,
   },
 } as const;
 
+export const perfisContato = [
+  { id: "responsavel", label: "Pai / Responsável" },
+  { id: "jovem", label: "Jovem (até 21 anos)" },
+  { id: "voluntario", label: "Adulto Voluntário" },
+] satisfies { id: Profile; label: string }[];
+
+export const instagramUsuario = `@${siteConfig.instagram.split("/").filter(Boolean).pop()}`;
 
 export const ramos = [
   { ramo: "lobinho",   titulo: "Lobinho",   idade: "6,5 a 10 anos", href: "/quero-ser-escoteiro", simboloSrc: "/lobinho.png"},
@@ -87,10 +97,67 @@ export const secoesGrupo = [
     alt: "Foto de todo o grupo reunido na sede",
     destaque: true,
     texto:
-      "Hoje, o 30º GEMAPE vive um momento de consolidação, crescimento e reconhecimento nacional dentro do Movimento Escoteiro. As reuniões acontecem todos os sábados, das 8h às 11h30, na sede da Madalena, atendendo crianças, adolescentes e jovens nos quatro ramos: Lobinho, Escoteiro, Sênior e Pioneiro. Certificado como Grupo Padrão Ouro pela União dos Escoteiros do Brasil nos ciclos 2024/2025 e 2025/2026, resultado do compromisso com a qualidade educativa, a gestão transparente e a capacitação contínua de seus chefes, o grupo segue ativo na comunidade recifense e conectado ao escotismo global por meio de eventos internacionais como o JOTA-JOTI, preparando novas gerações para deixar o mundo um pouco melhor do que o encontraram.",
+      "Hoje, o 30º GEMAPE vive um momento de consolidação, crescimento e reconhecimento nacional dentro do Movimento Escoteiro. As reuniões acontecem todos os sábados, das 9:00h às 12:00h, na sede da Madalena, atendendo crianças, adolescentes e jovens nos quatro ramos: Lobinho, Escoteiro, Sênior e Pioneiro. Certificado como Grupo Padrão Ouro pela União dos Escoteiros do Brasil nos ciclos 2024/2025 e 2025/2026, resultado do compromisso com a qualidade educativa, a gestão transparente e a capacitação contínua de seus chefes, o grupo segue ativo na comunidade recifense e conectado ao escotismo global por meio de eventos internacionais como o JOTA-JOTI, preparando novas gerações para deixar o mundo um pouco melhor do que o encontraram.",
   },
 ] satisfies GroupSectionData[];
 
+export const ramosInfo = [
+  {
+    ramo: "lobinho",
+    nome: "Ramo Lobinho",
+    idade: "6,5 a 10 anos",
+    resumo:
+      "Jogos, criatividade e socialização em matilha inspirados no Livro da Jângal.",
+  },
+  {
+    ramo: "escoteiro",
+    nome: "Ramo Escoteiro",
+    idade: "11 a 14 anos",
+    resumo:
+      "Vida em equipe nas patrulhas, acampamentos, pioneirias, nós e autonomia ao ar livre.",
+  },
+  {
+    ramo: "senior",
+    nome: "Ramo Sênior",
+    idade: "15 a 17 anos",
+    resumo:
+      "Desafios físicos e mentais, jornadas, liderança jovem e tomada de decisões.",
+  },
+  {
+    ramo: "pioneiro",
+    nome: "Ramo Pioneiro",
+    idade: "18 a 21 anos",
+    resumo:
+      "Projetos de impacto social, serviço comunitário e desenvolvimento pessoal.",
+  },
+] satisfies {
+  ramo: BranchVariant;
+  nome: string;
+  idade: string;
+  resumo: string;
+}[];
+
+export const duvidasFrequentes = [
+  {
+    pergunta: "O que levar na visita?",
+    resposta:
+      "Roupas leves e tênis confortável para atividades ao ar livre, garrafa de água individual e protetor solar. Não é necessário ter uniforme escoteiro nas primeiras visitas.",
+  },
+  {
+    pergunta: "Preciso comprar o uniforme antes de começar?",
+    resposta:
+      "Não. Nas primeiras atividades o jovem participa com roupa leve e tênis confortável. O vestuário escoteiro só entra depois do período inicial de adaptação.",
+  },
+  {
+    pergunta: "Qual a idade para participar do 30º GEMAPE?",
+    resposta:
+      "Jovens podem ingressar dos 6,5 aos 21 anos, divididos entre os Ramos Lobinho, Escoteiro, Sênior e Pioneiro. Maiores de 21 anos podem atuar como voluntários.",
+  },
+  {
+    pergunta: "Posso visitar em qualquer sábado?",
+    resposta: `Nossas reuniões ocorrem aos sábados, ${siteConfig.horarioReuniao}. Sempre recomendamos avisar antes pelo WhatsApp, pois em alguns sábados realizamos atividades externas ou acampamentos.`,
+  },
+] satisfies { pergunta: string; resposta: string }[];
 
 export function whatsappLink(mensagem: string) {
   return `https://wa.me/${siteConfig.whatsapp.numero}?text=${encodeURIComponent(mensagem)}`;
