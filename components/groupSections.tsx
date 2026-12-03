@@ -1,4 +1,3 @@
-// components/groupSections.tsx
 import Image from "next/image";
 
 export interface GroupSectionData {

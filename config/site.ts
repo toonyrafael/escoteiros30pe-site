@@ -11,6 +11,7 @@ export const siteConfig = {
   horarioAtividades: "Todo sábado, das 9h às 12h, em Recife.",
   horarioReuniao: "das 9h às 12h",
   instagram: "https://www.instagram.com/30gemape/",
+  downloads: { pasta: "downloads" },
   whatsapp: {
     numero: process.env.NEXT_PUBLIC_WHATSAPP,
   },
