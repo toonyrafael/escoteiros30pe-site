@@ -2,9 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaCampground, FaWhatsapp } from "react-icons/fa";
 import { BranchCard } from "@/components/branchCard";
-import { siteConfig, whatsappLink, ramos, elementosMetodo } from "@/config/site";
+import { whatsappLink, ramos, elementosMetodo, textosInicio } from "@/config/site";
+import { getTexts } from "@/utils/Content";
+import { readSiteSettings } from "@/utils/Settings";
 
-export default function Home() {
+export default async function Home() {
+  const [textos, settings, elementos] = await Promise.all([
+    getTexts("inicio", textosInicio),
+    readSiteSettings(),
+    Promise.all(
+      elementosMetodo.map(async (item, index) => ({
+        ...(await getTexts(`metodo.elemento${index + 1}`, {
+          titulo: item.titulo,
+          descricao: item.descricao,
+        })),
+        posicao: item.posicao,
+      })),
+    ),
+  ]);
+
   return (
     <main className="w-full flex flex-col">
       <section className="relative w-full min-h-[88vh] flex items-center justify-center overflow-hidden">
@@ -20,17 +36,16 @@ export default function Home() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 pt-28 pb-16 text-center flex flex-col items-center">
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-white mb-5">
-            Sempre Alerta desde {siteConfig.fundadoEm} • {siteConfig.local}
+            {settings.lema} • {settings.endereco}
           </p>
 
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.03] max-w-5xl">
-            <span className="block">Grupo Escoteiro</span>
-            <span className="block text-main-2">Mathias de Albuquerque</span>
+            <span className="block">{textos.tituloLinha1}</span>
+            <span className="block text-main-2">{textos.tituloDestaque}</span>
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
-            Educação não formal, aventura ao ar livre e formação de caráter para
-            crianças, adolescentes e jovens em Pernambuco.
+            {textos.descricao}
           </p>
         </div>
       </section>
@@ -38,14 +53,13 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-6 py-20 w-full">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs font-bold uppercase tracking-widest text-main">
-            Progressão Juvenil
+            {textos.ramosSobretitulo}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-            Um espaço para cada fase da juventude
+            {textos.ramosTitulo}
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base mt-3">
-            O Movimento Escoteiro divide os jovens por faixa etária para que cada
-            etapa tenha desafios, jogos e responsabilidades adequadas.
+            {textos.ramosTexto}
           </p>
         </div>
 
@@ -85,25 +99,25 @@ export default function Home() {
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-main-2">
                 <FaCampground size={14} />
-                Método Escoteiro
+                {textos.metodoSobretitulo}
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-                Muito além de nós e acampamentos
+                {textos.metodoTitulo}
               </h2>
             </div>
             <Link
               href="/atividades"
               className="text-sm font-semibold text-main hover:text-main-2 transition"
             >
-              Ver calendário de atividades →
+              {textos.metodoLink}
             </Link>
           </div>
 
           <div className="overflow-x-auto pb-4 -mx-6 px-6 lg:overflow-visible lg:mx-0 lg:px-0">
             <div className="min-w-220">
               <div className="grid grid-cols-8 pl-[3.5%] pr-[1.5%] gap-2 items-end mb-2">
-                {elementosMetodo.map((item) => (
-                  <div key={`top-${item.titulo}`} className="text-center px-1">
+                {elementos.map((item, index) => (
+                  <div key={`top-${index}`} className="text-center px-1">
                     {item.posicao === "cima" && (
                       <>
                         <h3 className="text-xs xl:text-sm font-bold text-white leading-tight">
@@ -130,9 +144,9 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-8 pl-[3.5%] pr-[1.5%] gap-2 items-start mt-2">
-                {elementosMetodo.map((item) => (
+                {elementos.map((item, index) => (
                   <div
-                    key={`bottom-${item.titulo}`}
+                    key={`bottom-${index}`}
                     className="text-center px-1"
                   >
                     {item.posicao === "baixo" && (
@@ -161,37 +175,36 @@ export default function Home() {
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
           <div className="p-8 sm:p-12 flex flex-col justify-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-              Vem num sábado conhecer a gente
+              {textos.visitaTitulo}
             </h2>
 
             <p className="text-zinc-300 mt-4 leading-relaxed">
-              A visita é de graça e sem compromisso. Traga seu filho, ou venha
-              você mesmo se quiser ser escotista voluntário. Gostou? A gente te
-              ajuda com o registro na UEB.
+              {textos.visitaTexto}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <a
                 href={whatsappLink(
-                  "Olá, gostaria de agendar uma visita no 30º Grupo Escoteiro Mathias de Albuquerque!"
+                  "Olá, gostaria de agendar uma visita no 30º Grupo Escoteiro Mathias de Albuquerque!",
+                  settings.whatsappNumero
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-main hover:bg-main-2 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
               >
                 <FaWhatsapp size={18} />
-                Falar no WhatsApp
+                {textos.botaoWhatsapp}
               </a>
               <Link
-                href="/galeria"
+                href={settings.instagramUrl}
                 className="px-6 py-3.5 rounded-xl border border-zinc-600 hover:border-main text-white font-bold text-sm text-center transition"
               >
-                Ver fotos das atividades
+                {textos.botaoFotos}
               </Link>
             </div>
 
             <p className="text-sm text-zinc-400 mt-6">
-              {siteConfig.horarioAtividades}
+              {settings.horarioReuniao}
             </p>
           </div>
 

@@ -3,6 +3,10 @@ import type { BranchTagData } from "@/components/branchTag";
 import type { GroupSectionData } from "@/components/groupSections";
 import type { BranchVariant } from "@/components/branchColor";
 import type { Profile } from "@/components/visitContext";
+import type { EnvStatusItem } from "@/components/adminEnvForm";
+import type { SettingsFieldData } from "@/components/adminSettingsForm";
+import type { ContentGroupData } from "@/components/adminContentGroup";
+
 
 export const siteConfig = {
   nome: "30º Grupo Escoteiro Mathias de Albuquerque",
@@ -193,6 +197,142 @@ export const duvidasFrequentes = [
   },
 ] satisfies { pergunta: string; resposta: string }[];
 
-export function whatsappLink(mensagem: string) {
-  return `https://wa.me/${siteConfig.whatsapp.numero}?text=${encodeURIComponent(mensagem)}`;
+export const camposConfiguracaoSite = [
+  { nome: "nomeGrupo", rotulo: "Nome do Grupo" },
+  { nome: "lema", rotulo: "Lema / Subtítulo" },
+  { nome: "horarioReuniao", rotulo: "Horário das Reuniões" },
+  { nome: "endereco", rotulo: "Endereço / Localização" },
+  {
+    nome: "whatsappNumero",
+    rotulo: "WhatsApp (somente números com DDI 55)",
+    modoEntrada: "numeric",
+  },
+  { nome: "instagramUrl", rotulo: "URL do Instagram", tipo: "url" },
+] satisfies SettingsFieldData[];
+
+export const configGroq = {
+  fusoHorario: "America/Recife",
+} as const;
+
+export const variaveisAmbiente = [
+  {
+    chave: "DATABASE_URL",
+    rotulo: "URL do Banco de Dados",
+    descricao: "String de conexão do banco externo (ex: Neon/PostgreSQL).",
+  },
+  {
+    chave: "SMTP_PASSWORD",
+    rotulo: "Senha / Token de E-mail (SMTP)",
+    descricao: "Credencial usada para envio de formulários de contato/inscrição.",
+  },
+    {
+    chave: "GROQ_API_URL",
+    rotulo: "Groq API URL",
+    descricao: "Endereço completo da API de chat da Groq, terminando em /chat/completions.",
+  },
+  {
+    chave: "GROQ_MODEL",
+    rotulo: "Groq Modelo",
+    descricao: "Nome do modelo usado pela IA (ex: openai/gpt-oss-120b).",
+  }
+] satisfies Omit<EnvStatusItem, "configurada">[];
+
+export const textosInicio = {
+  tituloLinha1: "Grupo Escoteiro",
+  tituloDestaque: "Mathias de Albuquerque",
+  descricao:
+    "Educação não formal, aventura ao ar livre e formação de caráter para crianças, adolescentes e jovens em Pernambuco.",
+  ramosSobretitulo: "Progressão Juvenil",
+  ramosTitulo: "Um espaço para cada fase da juventude",
+  ramosTexto:
+    "O Movimento Escoteiro divide os jovens por faixa etária para que cada etapa tenha desafios, jogos e responsabilidades adequadas.",
+  metodoSobretitulo: "Método Escoteiro",
+  metodoTitulo: "Muito além de nós e acampamentos",
+  metodoLink: "Ver calendário de atividades →",
+  visitaTitulo: "Vem num sábado conhecer a gente",
+  visitaTexto:
+    "A visita é de graça e sem compromisso. Traga seu filho, ou venha você mesmo se quiser ser escotista voluntário. Gostou? A gente te ajuda com o registro na UEB.",
+  botaoWhatsapp: "Falar no WhatsApp",
+  botaoFotos: "Ver fotos das atividades",
+};
+
+export const textosGrupo = {
+  titulo: "Todo sábado, desde {ano}, a gente se encontra em Recife.",
+  descricao: "Somos o 30º Grupo Escoteiro Mathias de Albuquerque. Tudo aqui é tocado por voluntários.",
+  anosLegenda: "anos de grupo,",
+  fundacao: "fundado em 23/05/{ano}",
+  ramosTitulo: "Cada idade tem o seu ramo",
+  chamada: "Quer ver como é? Aparece num sábado.",
+  botaoVisita: "Agendar visita",
+};
+
+export const textosDownloads = {
+  sobretitulo: "Central de Arquivos • 30º GEMAPE",
+  titulo: "Documentos e",
+  tituloDestaque: "Downloads",
+  descricao:
+    "Baixe fichas de inscrição, autorizações para acampamentos, guias de vestuário, calendários e materiais oficiais do grupo.",
+};
+
+function textFields(prefix: string, texts: Record<string, string>) {
+  return Object.entries(texts).map(([name, text]) => ({
+    chave: `${prefix}.${name}`,
+    rotulo: name.replace(/([A-Z0-9])/g, " $1").toLowerCase().replace(/^./, (c) => c.toUpperCase()),
+    padrao: text,
+  }));
+}
+
+export const gruposConteudo = [
+  {
+    id: "ramos",
+    titulo: "Ramos",
+    descricao: "Descrição exibida para cada ramo do grupo.",
+    campos: ramosDescricao.map((item) => ({
+      chave: `ramos.${item.ramo}.descricao`,
+      rotulo: `Descrição: ${item.nome}`,
+      padrao: item.texto,
+    })),
+  },
+  {
+    id: "inicio",
+    titulo: "Página inicial",
+    descricao: "Textos da página inicial.",
+    campos: textFields("inicio", textosInicio),
+  },
+  {
+    id: "metodo",
+    titulo: "Método escoteiro",
+    descricao: "Título e descrição de cada elemento do método.",
+    campos: elementosMetodo.flatMap((item, index) =>
+      textFields(`metodo.elemento${index + 1}`, { titulo: item.titulo, descricao: item.descricao }).map(
+        (field) => ({ ...field, rotulo: `${field.rotulo}: ${item.titulo}` }),
+      ),
+    ),
+  },
+  {
+    id: "grupo",
+    titulo: "Página do grupo",
+    descricao: "Use {ano} onde deve aparecer o ano de fundação.",
+    campos: textFields("grupo", textosGrupo),
+  },
+  {
+    id: "historia",
+    titulo: "Nossa história",
+    descricao: "Parágrafos sobre o grupo.",
+    campos: secoesGrupo.map((item, index) => ({
+      chave: `grupo.secao${index + 1}.texto`,
+      rotulo: `Parágrafo ${index + 1}`,
+      padrao: item.texto,
+    })),
+  },
+  {
+    id: "downloads",
+    titulo: "Página de downloads",
+    descricao: "Cabeçalho da página de downloads.",
+    campos: textFields("downloads", textosDownloads),
+  },
+] satisfies ContentGroupData[];
+
+export function whatsappLink(mensagem: string, numero: string | undefined = siteConfig.whatsapp.numero) {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 }

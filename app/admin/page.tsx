@@ -1,7 +1,16 @@
-export default function Home() {
+import { Suspense } from "react";
+import { AdminLoader } from "@/components/adminLoader";
+
+export default function AdminPage() {
   return (
-    <div className="bg-[rgba(0,0,0,0.5)] w-full h-screen flex flex-col items-center pt-75 overflow-hidden">
-      <h1>teste</h1>
-    </div>
-  )
+    <Suspense
+      fallback={
+        <div className="min-h-screen w-full flex items-center justify-center bg-black-2 text-sm text-zinc-400">
+          Carregando painel administrativo...
+        </div>
+      }
+    >
+      <AdminLoader />
+    </Suspense>
+  );
 }

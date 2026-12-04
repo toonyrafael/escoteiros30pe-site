@@ -158,5 +158,5 @@ export async function scanDownloads(
 
 export async function getDownloads(): Promise<DocumentCardData[]> {
   const folder = siteConfig.downloads.pasta;
-  return scanDownloads(path.join(process.cwd(), "public", folder), `/${folder}`);
+  return scanDownloads(path.join(process.cwd(), "data", folder), `/${folder}`);
 }
