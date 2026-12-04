@@ -3,14 +3,15 @@
   "version": "0.0.2",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start -p 3001",
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start -p 3001",
     "lint": "eslint"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.10.10",
     "class-variance-authority": "^0.7.1",
+    "date-fns": "^4.4.0",
     "neon": "^9.12.1",
     "next": "^16.4.6",
     "pdf-lib": "^1.17.1",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/bun": "^1.4.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -13,6 +13,7 @@
 # testing
 /coverage
 /.storage/*
+/public/downloads/*
 
 # next.js
 /.next/
@@ -22,6 +23,7 @@
 # production
 /build
 /data
+/uploads/*
 
 # misc
 .DS_Store

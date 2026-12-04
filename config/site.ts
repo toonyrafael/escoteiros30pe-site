@@ -25,6 +25,39 @@ export const perfisContato = [
 
 export const instagramUsuario = `@${siteConfig.instagram.split("/").filter(Boolean).pop()}`;
 
+export const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] as const;
+
+export const textosAtividades = {
+  cabecalho: {
+    sobretitulo: "Agenda do grupo",
+    titulo: "Atividades de sábado",
+    descricao:
+      "Encontros de sábado, campos e eventos de cada ramo, com data, local e orientações num só lugar.",
+    ajuda: "Ficou com alguma dúvida sobre uma atividade? Fale com a chefia do seu ramo.",
+  },
+  calendario: {
+    rotulo: "Calendário",
+    mesAnterior: "Mês anterior",
+    proximoMes: "Próximo mês",
+    hoje: "Hoje",
+  },
+  lista: {
+    proximas: "Próximas",
+    vazio: "Nenhuma atividade marcada por enquanto.",
+    realizadasEm: "Já realizadas em",
+  },
+  detalhes: {
+    abrir: "Abrir",
+    fechar: "Fechar",
+    local: "Local",
+    localAConfirmar: "Local a confirmar",
+    sobre: "Sobre a atividade",
+    semFotos: "Esta atividade ainda não tem fotos.",
+  },
+  fotos: { nenhuma: "Sem fotos", uma: "1 foto", varias: "fotos" },
+} as const;
+
+
 export const ramos = [
   { ramo: "lobinho",   titulo: "Lobinho",   idade: "6,5 a 10 anos", href: "/quero-ser-escoteiro", simboloSrc: "/lobinho.png"},
   { ramo: "escoteiro", titulo: "Escoteiro", idade: "11 a 14 anos",  href: "/quero-ser-escoteiro", simboloSrc: "/escoteiro.png"},
