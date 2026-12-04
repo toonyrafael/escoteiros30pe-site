@@ -36,14 +36,14 @@ export default function Footer() {
               alt="União dos Escoteiros do Brasil"
               width={100}
               height={36}
-              className="h-8 w-auto object-contain brightness-0 invert opacity-85"
+              className="h-8 w-auto object-contain opacity-85"
             />
             <Image
               src="/uebpe.png"
               alt="Escoteiros do Brasil - Pernambuco"
               width={150}
               height={36}
-              className="h-7 w-auto object-contain brightness-0 invert opacity-85"
+              className="h-7 w-auto object-contain opacity-85"
             />
             <Image
               src="/wosm.png"
